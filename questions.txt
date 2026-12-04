@@ -1,0 +1,151 @@
+ # ==============================================================
+#  HAUL LOG  -  QUESTIONS FILE
+# ==============================================================
+#
+# This file controls the app's name and every question it asks.
+# You can change it freely - you don't need to touch any other file.
+#
+# Lines starting with # (like this one) are notes for people.
+# The app ignores them. Blank lines are ignored too.
+#
+# --------------------------------------------------------------
+#  APP SETTINGS (at the top, before the first question)
+# --------------------------------------------------------------
+#  APP NAME:   the name shown at the top of the app
+#  INTRO:      a sentence shown on the welcome screen
+#
+# --------------------------------------------------------------
+#  QUESTIONS
+# --------------------------------------------------------------
+#  SECTION:    starts a new section, e.g. "Lobsters". The questions
+#              below it appear under that heading.
+#  QUESTION:   starts a new question. Every line below it, until the
+#              next QUESTION: or SECTION:, belongs to that question.
+#  ID:         a short name with no spaces (use _ instead), used as
+#              the column heading in the exported spreadsheet.
+#              Every question needs a different ID. Try not to change
+#              an ID once real records are being collected.
+#  HELP:       (optional) a short hint shown under the question.
+#
+#  Then add one or more answer boxes, in the order you want them:
+#
+#  NUMBER: Label                  a number, with big - and + buttons
+#  CHOOSE ONE: Label: A, B, C     pick one option
+#  TICK ANY: Label: A, B, C       tick as many as apply
+#  TICK AND COUNT: Label: A, B    tick as many as apply, each with an
+#                                 optional "how many?"
+#  TEXT: Label                    a box for typing
+#  VOICE: Label                   a button to record a voice note
+#  PHOTO: Label                   a button to take or add photos
+#
+#  Two special answer boxes link records to the sensor data.
+#  Use each one only once in the whole file:
+#  POT ID: Label                  pick the string or pot from the boat's
+#                                 own list (set up once on the phone)
+#  SOAK DAYS: Label               number of days since last hauled; used
+#                                 to work out when the pots went in
+#
+#  The label is optional - e.g. "CHOOSE ONE: Yes, No" or "TEXT:"
+#  Options are separated by commas, so don't put commas inside
+#  an option.
+#
+#  COMPARE: amount    adds  Lower than usual / Normal /
+#                           Higher than usual / Not sure
+#  COMPARE: unusual   adds  Normal / A bit unusual / Very unusual /
+#                           Not sure
+#  COMPARE: none      adds nothing (same as leaving the line out)
+#  If someone picks anything other than "Normal", a box appears
+#  asking "Why?" where they can type or record a voice note.
+#
+#  ONLY IF: some_id   only ask this question if the question with
+#                     that ID was answered (e.g. something ticked)
+#  TICK FROM: Label: some_id
+#                     tick boxes listing whatever was ticked in the
+#                     question with that ID
+#  HIDE: yes          keep the question in this file but don't ask it
+#
+# ==============================================================
+
+APP NAME: Haul log
+INTRO: A quick record of each haul - what came up, how it looked, and anything that seemed different.
+
+
+SECTION: The haul
+
+QUESTION: How many pots did you haul, and how long had they been down?
+ID: haul
+POT ID: Which string or pot?
+NUMBER: Pots hauled
+SOAK DAYS: Days since last hauled
+
+
+SECTION: Lobsters
+
+QUESTION: How many lobsters did you land?
+ID: lobsters_landed
+NUMBER: Lobsters landed
+COMPARE: amount
+
+QUESTION: How many lobsters did you return to the sea?
+ID: lobsters_returned
+NUMBER: Lobsters returned
+TICK AND COUNT: Why were they returned?: Undersized, Berried (carrying eggs), V-notched, Soft or damaged, Other reason
+COMPARE: amount
+
+QUESTION: How healthy did the lobsters look?
+ID: lobster_health
+CHOOSE ONE: All healthy, Some concerns, Many sick or dead
+TICK ANY: Anything you noticed?: Weak or twitching, Dead in pot, Shell damage or disease, Missing limbs, Odd colour, Unusual behaviour
+PHOTO:
+COMPARE: unusual
+
+
+SECTION: Other animals
+
+QUESTION: What else was in the pots?
+ID: other_animals
+HELP: Tick each one you found. Adding a number is optional.
+TICK AND COUNT: Brown crab, Velvet crab, Shore crab, Octopus, Fish, Starfish, Whelks, Something else
+COMPARE: amount
+
+QUESTION: How healthy did the other animals look?
+ID: other_health
+ONLY IF: other_animals
+CHOOSE ONE: All healthy, Some concerns, Many sick or dead
+TICK FROM: Which animals were affected?: other_animals
+TICK ANY: Anything you noticed?: Weak or twitching, Dead in pot, Shell damage or disease, Missing limbs, Odd colour, Unusual behaviour
+PHOTO:
+COMPARE: unusual
+
+
+SECTION: Conditions
+
+QUESTION: What was the weather like?
+ID: weather
+CHOOSE ONE: Wind: Calm, Light breeze, Strong wind, Gale
+TICK ANY: Conditions: Sunny, Cloudy, Rain, Fog or mist, Snow or hail
+COMPARE: unusual
+
+QUESTION: What were the sea and water like?
+ID: sea
+CHOOSE ONE: Sea state: Calm, Moderate, Rough, Very rough
+CHOOSE ONE: Water colour: Clear, Green, Brown or muddy, Another colour
+TICK ANY: Anything in the water?: Bad smell, Foam or scum, Oily slick, Lots of debris, Dead animals floating, Unusual weed or algae
+COMPARE: unusual
+
+QUESTION: What condition were the pots and bait in?
+ID: pots_bait
+CHOOSE ONE: Pots: All fine, Some damaged, Some lost, Growth or fouling on pots
+CHOOSE ONE: Bait: Eaten, Partly eaten, Untouched
+PHOTO:
+COMPARE: unusual
+
+
+SECTION: Anything else
+
+QUESTION: Anything else you noticed?
+ID: other_observations
+HELP: Anything at all - something new, something missing, or something that just felt different.
+TEXT:
+VOICE:
+PHOTO:
