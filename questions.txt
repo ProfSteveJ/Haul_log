@@ -89,7 +89,7 @@ COMPARE: amount
 QUESTION: How many lobsters did you return to the sea?
 ID: lobsters_returned
 NUMBER: Lobsters returned
-TICK AND COUNT: Why were they returned?: Undersized, Berried (carrying eggs), V-notched, Soft or damaged, Other reason
+TICK AND COUNT: Why were they returned?: Undersized, Berried (carrying eggs), V-notched, Soft, Damaged or injured, Other reason
 COMPARE: amount
 
 QUESTION: How healthy did the lobsters look?
